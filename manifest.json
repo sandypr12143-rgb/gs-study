@@ -1,0 +1,17 @@
+{
+  "name": "GS Study AI",
+  "short_name": "GS Study",
+  "start_url": "/gs-study/index.html",
+  "scope": "/gs-study/",
+  "display": "standalone",
+  "background_color": "#090b10",
+  "theme_color": "#ff2a2a",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
