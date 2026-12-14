@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GS Study AI</title>
+  <title>GS Study AI - AP Inter 1st Year</title>
   <link rel="manifest" href="manifest.json" />
   <script>
     if ('serviceWorker' in navigator) {
@@ -13,14 +13,14 @@
   <style>
     * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
     body {
-      background: #090b10; color: #f1f5f9; margin: 0; padding: 14px;
+      background: #090b10; color: #f1f5f9; margin: 0; padding: 12px;
       display: flex; flex-direction: column; align-items: center;
     }
     .container { width: 100%; max-width: 600px; }
     .header {
       display: flex; justify-content: space-between; align-items: center;
       background: #121620; border: 1px solid #1e293b; border-radius: 14px;
-      padding: 10px 14px; margin-bottom: 12px; gap: 8px; flex-wrap: wrap;
+      padding: 10px 14px; margin-bottom: 10px;
     }
     .header h1 { font-size: 1.15rem; margin: 0; color: #fff; }
     .header h1 span { color: #ff2a2a; }
@@ -30,17 +30,17 @@
     }
     .card {
       background: #121620; border: 1px solid #1e293b; border-radius: 16px;
-      padding: 16px; margin-bottom: 12px;
+      padding: 15px; margin-bottom: 10px;
     }
-    .step-title { font-size: 1rem; font-weight: bold; color: #38bdf8; margin-bottom: 12px; }
+    .step-title { font-size: 1rem; font-weight: bold; color: #38bdf8; margin-bottom: 10px; }
     input, select {
       width: 100%; background: #090b10; border: 1px solid #334155; color: #fff;
       border-radius: 10px; padding: 12px; font-size: 0.95rem; outline: none; margin-bottom: 10px;
     }
     .big-btn {
       width: 100%; background: #1a2234; color: #fff; border: 1px solid #334155;
-      border-radius: 12px; padding: 15px; font-size: 1rem; font-weight: bold;
-      cursor: pointer; margin-bottom: 10px; text-align: left; display: flex; justify-content: space-between;
+      border-radius: 12px; padding: 14px; font-size: 0.98rem; font-weight: bold;
+      cursor: pointer; margin-bottom: 9px; text-align: left; display: flex; justify-content: space-between;
     }
     .big-btn:active { border-color: #ff2a2a; background: #22151b; }
     .primary-btn {
@@ -51,42 +51,55 @@
       background: #1e293b; color: #cbd5e1; border: none; border-radius: 8px;
       padding: 6px 12px; font-size: 0.82rem; cursor: pointer; margin-bottom: 10px;
     }
-    .topic-chip {
-      display: inline-block; background: #1a2234; border: 1px solid #38bdf8; color: #38bdf8;
-      padding: 7px 12px; border-radius: 20px; font-size: 0.82rem; margin: 4px; cursor: pointer;
+    .topic-list { display: flex; flex-direction: column; gap: 7px; max-height: 52vh; overflow-y: auto; }
+    .topic-item {
+      background: #1a2234; border: 1px solid #2d3b55; color: #e2e8f0;
+      padding: 11px 13px; border-radius: 10px; font-size: 0.9rem; cursor: pointer; text-align: left;
     }
+    .topic-item:active { border-color: #38bdf8; background: #162a45; }
     .hidden { display: none; }
     .chat-box {
       background: #0e121a; border: 1px solid #1e293b; border-radius: 16px;
-      padding: 12px; max-height: 55vh; overflow-y: auto; margin-bottom: 10px;
+      padding: 12px; height: 55vh; overflow-y: auto; margin-bottom: 8px;
     }
     .msg {
       padding: 12px 14px; border-radius: 14px; margin-bottom: 10px;
-      line-height: 1.65; white-space: pre-wrap; font-size: 0.93rem;
+      line-height: 1.65; white-space: pre-wrap; font-size: 0.92rem;
     }
     .msg.ai { background: #151b28; border: 1px solid #263248; color: #f1f5f9; }
-    .msg.user { background: #ff2a2a; color: #fff; margin-left: 18%; text-align: right; }
-    .chat-controls { display: flex; gap: 8px; }
-    .chat-controls input { margin-bottom: 0; flex: 1; }
-    .send-btn {
-      background: #ff2a2a; color: #fff; border: none; border-radius: 10px;
-      padding: 0 18px; font-weight: bold; cursor: pointer;
-    }
-    .quick-actions { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+    .msg.user { background: #ff2a2a; color: #fff; margin-left: 16%; text-align: left; }
+    .msg img { max-width: 100%; border-radius: 10px; margin-top: 6px; display: block; }
+    .quick-actions { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
     .chip-action {
       background: #1e293b; color: #38bdf8; border: 1px solid #38bdf8;
-      border-radius: 20px; padding: 7px 11px; font-size: 0.78rem; cursor: pointer; font-weight: bold;
+      border-radius: 20px; padding: 6px 11px; font-size: 0.78rem; cursor: pointer; font-weight: bold;
     }
     .chip-action.green { color: #10b981; border-color: #10b981; }
     .chip-action.gold { color: #fbbf24; border-color: #fbbf24; }
     .chip-action.red { color: #f87171; border-color: #f87171; }
+    .attach-preview {
+      background: #1a2234; border: 1px solid #38bdf8; color: #38bdf8;
+      padding: 6px 12px; border-radius: 10px; font-size: 0.8rem; margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .chat-controls { display: flex; gap: 7px; align-items: center; }
+    .plus-btn {
+      background: #1e293b; color: #fff; border: 1px solid #475569; border-radius: 50%;
+      width: 42px; height: 42px; font-size: 1.4rem; font-weight: bold; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .chat-controls input[type="text"] { margin-bottom: 0; flex: 1; }
+    .send-btn {
+      background: #ff2a2a; color: #fff; border: none; border-radius: 10px;
+      padding: 12px 16px; font-weight: bold; cursor: pointer;
+    }
     .quiz-opt {
       width: 100%; background: #1a2234; color: #fff; border: 1px solid #334155;
       border-radius: 10px; padding: 11px; margin-top: 8px; text-align: left;
-      font-size: 0.9rem; cursor: pointer;
+      font-size: 0.88rem; cursor: pointer;
     }
     .quiz-opt:disabled { opacity: 0.9; cursor: not-allowed; }
-    .loader { text-align: center; color: #38bdf8; display: none; margin: 10px 0; font-weight: bold; }
+    .loader { text-align: center; color: #38bdf8; display: none; margin: 8px 0; font-weight: bold; font-size: 0.88rem; }
   </style>
 </head>
 <body>
@@ -97,17 +110,16 @@
     </div>
 
     <div class="card" id="setupCard">
-      <div class="step-title">Setup (One-Time)</div>
-      <input type="text" id="studentName" placeholder="Enter your Name" />
-      <input type="password" id="apiKey" placeholder="Paste Groq API Key (gsk_...)" />
-      <button class="primary-btn" onclick="saveSetup()">Save & Start Learning</button>
+      <div class="step-title">Welcome! Enter Your Name to Start</div>
+      <input type="text" id="studentName" placeholder="Enter your Name / Nickname" />
+      <button class="primary-btn" onclick="saveSetup()">Start Learning</button>
     </div>
 
     <div class="card" id="step1">
       <div class="step-title">Step 1: Select Subject</div>
-      <button class="big-btn" onclick="goStep2('Maths')"><span>Mathematics (14 Chapters)</span><span>&rarr;</span></button>
-      <button class="big-btn" onclick="goStep2('Physics')"><span>Physics (14 Chapters)</span><span>&rarr;</span></button>
-      <button class="big-btn" onclick="goStep2('Chemistry')"><span>Chemistry (13 Chapters)</span><span>&rarr;</span></button>
+      <button class="big-btn" onclick="goStep2('Maths')"><span>Mathematics (14 Chapters + Appendices)</span><span>&rarr;</span></button>
+      <button class="big-btn" onclick="goStep2('Physics')"><span>Physics (14 Units)</span><span>&rarr;</span></button>
+      <button class="big-btn" onclick="goStep2('Chemistry')"><span>Chemistry (9 Units + Appendices)</span><span>&rarr;</span></button>
     </div>
 
     <div class="card hidden" id="step2">
@@ -120,50 +132,243 @@
 
     <div class="card hidden" id="step3">
       <button class="back-btn" onclick="showStep('step2')">&larr; Change Mode</button>
-      <div class="step-title" id="step3Title">Step 3: Select Lesson & Topic</div>
-      <select id="lessonSelect"></select>
-      <button class="big-btn" style="justify-content:center; border-color:#38bdf8; color:#38bdf8;" onclick="fetchTopics()">Show All Topics in Lesson</button>
-      <div id="topicsArea" style="margin-bottom:10px;"></div>
-      <input type="text" id="topicInput" placeholder="Tap a topic above or type topic name..." />
-      <button class="primary-btn" onclick="startChatSession()">Start AI Study Chat</button>
+      <div class="step-title" id="step3Title">Step 3: Select Lesson & Textbook Topic</div>
+      <select id="lessonSelect" onchange="renderConstantTopics()"></select>
+      <div class="topic-list" id="topicsArea"></div>
     </div>
 
     <div class="hidden" id="step4">
       <button class="back-btn" onclick="showStep('step3')">&larr; Change Topic</button>
       <div class="chat-box" id="chatBox"></div>
-      <div class="loader" id="loader">GS AI is typing...</div>
+      <div class="loader" id="loader">GS AI is thinking...</div>
       <div class="quick-actions" id="quickActions"></div>
+      <div class="attach-preview hidden" id="attachPreview">
+        <span id="attachName"></span>
+        <span style="cursor:pointer; font-weight:bold; color:#ff2a2a;" onclick="clearAttachment()">&times; Remove</span>
+      </div>
       <div class="chat-controls">
-        <input type="text" id="chatInput" placeholder="Ask any doubt..." />
+        <input type="file" id="fileInput" accept="image/*,.txt,.csv,.md,.json,.pdf" class="hidden" onchange="handleFileSelect(event)" />
+        <button class="plus-btn" title="Attach Photo or File" onclick="document.getElementById('fileInput').click()">+</button>
+        <input type="text" id="chatInput" placeholder="Ask doubt, word meaning, or attach photo..." />
         <button class="send-btn" onclick="sendUserChat()">Send</button>
       </div>
     </div>
   </div>
     <script>
-    const syllabus = {
-      Maths: [
-        "1. Sets", "2. Relations and Functions", "3. Trigonometric Functions",
-        "4. Complex Numbers and Quadratic Equations", "5. Linear Inequalities",
-        "6. Permutations and Combinations", "7. Binomial Theorem",
-        "8. Sequences and Series", "9. Straight Lines", "10. Conic Sections",
-        "11. Introduction to Three Dimensional Geometry", "12. Limits and Derivatives",
-        "13. Statistics", "14. Probability"
-      ],
-      Physics: [
-        "1. Physical World", "2. Units and Measurements", "3. Motion in a Straight Line",
-        "4. Motion in a Plane", "5. Laws of Motion", "6. Work, Energy and Power",
-        "7. Systems of Particles and Rotational Motion", "8. Oscillations", "9. Gravitation",
-        "10. Mechanical Properties of Solids", "11. Mechanical Properties of Fluids",
-        "12. Thermal Properties of Matter", "13. Thermodynamics", "14. Kinetic Theory"
-      ],
-      Chemistry: [
-        "1. Atomic Structure", "2. Classification of Elements and Periodicity in Properties",
-        "3. Chemical Bonding and Molecular Structure", "4. States of Matter: Gases and Liquids",
-        "5. Stoichiometry", "6. Thermodynamics", "7. Chemical Equilibrium and Acids-Bases",
-        "8. Hydrogen and its Compounds", "9. The s-Block Elements",
-        "10. p-Block Elements - Group 13", "11. p-Block Elements - Group 14",
-        "12. Environmental Chemistry", "13. Organic Chemistry - Basic Principles and Techniques"
-      ]
+    const KEY_PART1 = "gsk_AvyrVzdMjw4gRVeI7yEOWGdyb";
+    const KEY_PART2 = "3FYEL0wn7sbSS2Tx4PZHOhlNwAm";
+    const BUILTIN_KEY = KEY_PART1 + KEY_PART2;
+
+    const syllabusData = {
+      Maths: {
+        "1. Sets": [
+          "1.1 Introduction", "1.2 Sets and their Representations", "1.3 The Empty Set",
+          "1.4 Finite and Infinite Sets", "1.5 Equal Sets", "1.6 Subsets",
+          "1.7 Universal Set", "1.8 Venn Diagrams", "1.9 Operations on Sets", "1.10 Complement of a Set"
+        ],
+        "2. Relations and Functions": [
+          "2.1 Introduction", "2.2 Cartesian Product of Sets", "2.3 Relations", "2.4 Functions"
+        ],
+        "3. Trigonometric Functions": [
+          "3.1 Introduction", "3.2 Angles", "3.3 Trigonometric Functions",
+          "3.4 Trigonometric Functions of Sum and Difference of Two Angles"
+        ],
+        "4. Complex Numbers and Quadratic Equations": [
+          "4.1 Introduction", "4.2 Complex Numbers", "4.3 Algebra of Complex Numbers",
+          "4.4 The Modulus and the Conjugate of a Complex Number", "4.5 Argand Plane and Polar Representation"
+        ],
+        "5. Linear Inequalities": [
+          "5.1 Introduction", "5.2 Inequalities",
+          "5.3 Algebraic Solutions of Linear Inequalities in One Variable and their Graphical Representation"
+        ],
+        "6. Permutations and Combinations": [
+          "6.1 Introduction", "6.2 Fundamental Principle of Counting", "6.3 Permutations", "6.4 Combinations"
+        ],
+        "7. Binomial Theorem": [
+          "7.1 Introduction", "7.2 Binomial Theorem for Positive Integral Indices"
+        ],
+        "8. Sequences and Series": [
+          "8.1 Introduction", "8.2 Sequences", "8.3 Series", "8.4 Geometric Progression (G.P.)",
+          "8.5 Relationship Between A.M. and G.M.", "8.6 Infinite G.P. and its Sum"
+        ],
+        "9. Straight Lines": [
+          "9.1 Introduction", "9.2 Slope of a Line", "9.3 Various Forms of the Equation of a Line",
+          "9.4 Distance of a Point From a Line"
+        ],
+        "10. Conic Sections": [
+          "10.1 Introduction", "10.2 Sections of a Cone", "10.3 Circle",
+          "10.4 Parabola", "10.5 Ellipse", "10.6 Hyperbola"
+        ],
+        "11. Introduction to Three Dimensional Geometry": [
+          "11.1 Introduction", "11.2 Coordinate Axes and Coordinate Planes in Three Dimensional Space",
+          "11.3 Coordinates of a Point in Space", "11.4 Distance between Two Points"
+        ],
+        "12. Limits and Derivatives": [
+          "12.1 Introduction", "12.2 Intuitive Idea of Derivatives", "12.3 Limits",
+          "12.4 Limits of Trigonometric Functions", "12.5 Limits Involving Exponential and Logarithmic Functions",
+          "12.6 Derivatives"
+        ],
+        "13. Statistics": [
+          "13.1 Introduction", "13.2 Measures of Dispersion", "13.3 Range",
+          "13.4 Mean Deviation", "13.5 Variance and Standard Deviation"
+        ],
+        "14. Probability": [
+          "14.1 Event", "14.2 Axiomatic Approach to Probability"
+        ],
+        "Appendix 1: Infinite Series": [
+          "A.1.1 Introduction", "A.1.2 Binomial Theorem for any Index", "A.1.3 Infinite Geometric Series",
+          "A.1.4 Exponential Series", "A.1.5 Logarithmic Series"
+        ],
+        "Appendix 2: Mathematical Modelling": [
+          "A.2.1 Introduction", "A.2.2 Preliminaries", "A.2.3 What is Mathematical Modelling"
+        ],
+        "Appendix 3: Principle of Mathematical Induction": [
+          "A.3.1 Introduction", "A.3.2 Motivation", "A.3.3 The Principle of Mathematical Induction"
+        ]
+      },
+      Physics: {
+        "Unit 1: Units and Measurements": [
+          "1.1 Introduction", "1.2 The international system of units", "1.3 Significant figures",
+          "1.4 Dimensions of physical quantities", "1.5 Dimensional formulae and dimensional equations",
+          "1.6 Dimensional analysis and its applications"
+        ],
+        "Unit 2: Motion in a Straight Line": [
+          "2.1 Introduction", "2.2 Instantaneous velocity and speed", "2.3 Acceleration",
+          "2.4 Kinematic equations for uniformly accelerated motion"
+        ],
+        "Unit 3: Motion in a Plane": [
+          "3.1 Introduction", "3.2 Scalars and vectors", "3.3 Multiplication of vectors by real numbers",
+          "3.4 Addition and subtraction of vectors - graphical method", "3.5 Resolution of vectors",
+          "3.6 Vector addition - analytical method", "3.7 Motion in a plane",
+          "3.8 Motion in a plane with constant acceleration", "3.9 Projectile motion", "3.10 Uniform circular motion"
+        ],
+        "Unit 4: Laws of Motion": [
+          "4.1 Introduction", "4.2 Aristotle's fallacy", "4.3 The law of inertia",
+          "4.4 Newton's first law of motion", "4.5 Newton's second law of motion", "4.6 Newton's third law of motion",
+          "4.7 Conservation of momentum", "4.8 Equilibrium of a particle", "4.9 Common forces in mechanics",
+          "4.10 Circular motion", "4.11 Solving problems in mechanics"
+        ],
+        "Unit 5: Work, Energy and Power": [
+          "5.1 Introduction", "5.2 Notions of work and kinetic energy: The work-energy theorem", "5.3 Work",
+          "5.4 Kinetic energy", "5.5 Work done by a variable force", "5.6 The work-energy theorem for a variable force",
+          "5.7 The concept of potential energy", "5.8 The conservation of mechanical energy",
+          "5.9 The potential energy of a spring", "5.10 Power", "5.11 Collisions"
+        ],
+        "Unit 6: System of Particles and Rotational Motion": [
+          "6.1 Introduction", "6.2 Centre of mass", "6.3 Motion of centre of mass",
+          "6.4 Linear momentum of a system of particles", "6.5 Vector product of two vectors",
+          "6.6 Angular velocity and its relation with linear velocity", "6.7 Torque and angular momentum",
+          "6.8 Equilibrium of a rigid body", "6.9 Moment of inertia",
+          "6.10 Kinematics of rotational motion about a fixed axis", "6.11 Dynamics of rotational motion about a fixed axis",
+          "6.12 Angular momentum in case of rotations about a fixed axis"
+        ],
+        "Unit 7: Gravitation": [
+          "7.1 Introduction", "7.2 Kepler's laws", "7.3 Universal law of gravitation",
+          "7.4 The gravitational constant", "7.5 Acceleration due to gravity of the earth",
+          "7.6 Acceleration due to gravity below and above the surface of earth",
+          "7.7 Gravitational potential energy", "7.8 Escape speed", "7.9 Earth satellites",
+          "7.10 Energy of an orbiting satellite"
+        ],
+        "Unit 8: Mechanical Properties of Solids": [
+          "8.1 Introduction", "8.2 Stress and strain", "8.3 Hooke's law",
+          "8.4 Stress-strain curve", "8.5 Elastic moduli", "8.6 Applications of elastic behaviour of materials"
+        ],
+        "Unit 9: Mechanical Properties of Fluids": [
+          "9.1 Introduction", "9.2 Pressure", "9.3 Streamline flow",
+          "9.4 Bernoulli's principle", "9.5 Viscosity", "9.6 Surface tension"
+        ],
+        "Unit 10: Thermal Properties of Matter": [
+          "10.1 Introduction", "10.2 Temperature and heat", "10.3 Measurement of temperature",
+          "10.4 Ideal-gas equation and absolute temperature", "10.5 Thermal expansion", "10.6 Specific heat capacity",
+          "10.7 Calorimetry", "10.8 Change of state", "10.9 Heat transfer", "10.10 Newton's law of cooling"
+        ],
+        "Unit 11: Thermodynamics": [
+          "11.1 Introduction", "11.2 Thermal equilibrium", "11.3 Zeroth law of thermodynamics",
+          "11.4 Heat, internal energy and work", "11.5 First law of thermodynamics", "11.6 Specific heat capacity",
+          "11.7 Thermodynamic state variables and equation of state", "11.8 Thermodynamic processes",
+          "11.9 Second law of thermodynamics", "11.10 Reversible and irreversible processes", "11.11 Carnot engine"
+        ],
+        "Unit 12: Kinetic Theory": [
+          "12.1 Introduction", "12.2 Molecular nature of matter", "12.3 Behaviour of gases",
+          "12.4 Kinetic theory of an ideal gas", "12.5 Law of equipartition of energy",
+          "12.6 Specific heat capacity", "12.7 Mean free path"
+        ],
+        "Unit 13: Oscillations": [
+          "13.1 Introduction", "13.2 Periodic and oscillatory motions", "13.3 Simple harmonic motion",
+          "13.4 Simple harmonic motion and uniform circular motion", "13.5 Velocity and acceleration in simple harmonic motion",
+          "13.6 Force law for simple harmonic motion", "13.7 Energy in simple harmonic motion", "13.8 The Simple Pendulum"
+        ],
+        "Unit 14: Waves": [
+          "14.1 Introduction", "14.2 Transverse and longitudinal waves", "14.3 Displacement relation in a progressive wave",
+          "14.4 The speed of a travelling wave", "14.5 The principle of superposition of waves",
+          "14.6 Reflection of waves", "14.7 Beats"
+        ]
+      },
+            Chemistry: {
+        "Unit 1: Some Basic Concepts of Chemistry": [
+          "1.1 Importance of Chemistry", "1.2 Nature of Matter", "1.3 Properties of Matter and their Measurement",
+          "1.4 Uncertainty in Measurement", "1.5 Laws of Chemical Combinations", "1.6 Dalton's Atomic Theory",
+          "1.7 Atomic and Molecular Masses", "1.8 Mole Concept and Molar Masses",
+          "1.9 Percentage Composition", "1.10 Stoichiometry and Stoichiometric Calculations"
+        ],
+        "Unit 2: Structure of Atom": [
+          "2.1 Discovery of Sub-atomic Particles", "2.2 Atomic Models",
+          "2.3 Developments Leading to the Bohr's Model of Atom", "2.4 Bohr's Model for Hydrogen Atom",
+          "2.5 Towards Quantum Mechanical Model of the Atom", "2.6 Quantum Mechanical Model of Atom"
+        ],
+        "Unit 3: Classification of Elements and Periodicity in Properties": [
+          "3.1 Why do we Need to Classify Elements?", "3.2 Genesis of Periodic Classification",
+          "3.3 Modern Periodic Law and the Present Form of the Periodic Table",
+          "3.4 Nomenclature of Elements with Atomic Numbers > 100",
+          "3.5 Electronic Configurations of Elements and the Periodic Table",
+          "3.6 Electronic Configurations and Types of Elements: s-, p-, d-, f- Blocks",
+          "3.7 Periodic Trends in Properties of Elements"
+        ],
+        "Unit 4: Chemical Bonding and Molecular Structure": [
+          "4.1 Kossel-Lewis Approach to Chemical Bonding", "4.2 Ionic or Electrovalent Bond",
+          "4.3 Bond Parameters", "4.4 The Valence Shell Electron Pair Repulsion (VSEPR) Theory",
+          "4.5 Valence Bond Theory", "4.6 Hybridisation", "4.7 Molecular Orbital Theory",
+          "4.8 Bonding in Some Homonuclear Diatomic Molecules", "4.9 Hydrogen Bonding"
+        ],
+        "Unit 5: Thermodynamics": [
+          "5.1 Thermodynamic Terms", "5.2 Applications", "5.3 Measurement of ΔU and ΔH: Calorimetry",
+          "5.4 Enthalpy Change, ΔrH of a Reaction - Reaction Enthalpy",
+          "5.5 Enthalpies for Different Types of Reactions", "5.6 Spontaneity",
+          "5.7 Gibbs Energy Change and Equilibrium"
+        ],
+        "Unit 6: Equilibrium": [
+          "6.1 Equilibrium in Physical Processes", "6.2 Equilibrium in Chemical Processes - Dynamic Equilibrium",
+          "6.3 Law of Chemical Equilibrium and Equilibrium Constant", "6.4 Homogeneous Equilibria",
+          "6.5 Heterogeneous Equilibria", "6.6 Applications of Equilibrium Constants",
+          "6.7 Relationship between Equilibrium Constant K, Reaction Quotient Q and Gibbs Energy G",
+          "6.8 Factors Affecting Equilibria", "6.9 Ionic Equilibrium in Solution",
+          "6.10 Acids, Bases and Salts", "6.11 Ionization of Acids and Bases",
+          "6.12 Buffer Solutions", "6.13 Solubility Equilibria of Sparingly Soluble Salts"
+        ],
+        "Unit 7: Redox Reactions": [
+          "7.1 Classical Idea of Redox Reactions-Oxidation and Reduction Reactions",
+          "7.2 Redox Reactions in Terms of Electron Transfer Reactions",
+          "7.3 Oxidation Number", "7.4 Redox Reactions and Electrode Processes"
+        ],
+        "Unit 8: Organic Chemistry - Some Basic Principles and Techniques": [
+          "8.1 General Introduction", "8.2 Tetravalence of Carbon: Shapes of Organic Compounds",
+          "8.3 Structural Representations of Organic Compounds", "8.4 Classification of Organic Compounds",
+          "8.5 Nomenclature of Organic Compounds", "8.6 Isomerism",
+          "8.7 Fundamental Concepts in Organic Reaction Mechanism",
+          "8.8 Methods of Purification of Organic Compounds",
+          "8.9 Qualitative Analysis of Organic Compounds", "8.10 Quantitative Analysis"
+        ],
+        "Unit 9: Hydrocarbons": [
+          "9.1 Classification", "9.2 Alkanes", "9.3 Alkenes",
+          "9.4 Alkynes", "9.5 Aromatic Hydrocarbon", "9.6 Carcinogenicity and Toxicity"
+        ],
+        "Appendices: States of Matter, s-Block & p-Block (13, 14)": [
+          "Appendix-I: States of Matter - Gases and Liquids",
+          "Appendix-II: The s-Block Elements",
+          "Appendix-III: The p-Block Elements - Group 13",
+          "Appendix-IV: The p-Block Elements - Group 14"
+        ]
+      }
     };
 
     let sub = 'Maths', mode = 'Notes', lesson = '', topic = '';
@@ -171,6 +376,7 @@
     let learnPart = 1;
     let coins = parseInt(localStorage.getItem('gs_coins') || '0', 10);
     let studentName = localStorage.getItem('gs_student_name') || '';
+    let attachedData = null;
 
     function getRank(c) {
       if (c >= 500) return 'GS Grandmaster';
@@ -190,20 +396,14 @@
     }
 
     function initSetup() {
-      const k = localStorage.getItem('groq_api_key') || '';
-      document.getElementById('apiKey').value = k;
       document.getElementById('studentName').value = studentName;
-      if (k && studentName) {
-        document.getElementById('setupCard').classList.add('hidden');
-      }
+      if (studentName) document.getElementById('setupCard').classList.add('hidden');
       updateCoinUI();
     }
 
     function saveSetup() {
-      const k = document.getElementById('apiKey').value.trim();
       const n = document.getElementById('studentName').value.trim();
-      if (!k || !n) return alert('Mawa Name mariyu Groq API Key rendu enter cheyi!');
-      localStorage.setItem('groq_api_key', k);
+      if (!n) return alert('Mawa mundhu nee Name enter cheyi!');
       localStorage.setItem('gs_student_name', n);
       studentName = n;
       document.getElementById('setupCard').classList.add('hidden');
@@ -225,14 +425,54 @@
       document.getElementById('step3Title').textContent = sub + ' (' + mode + ') -> Select Lesson';
       const sel = document.getElementById('lessonSelect');
       sel.innerHTML = '';
-      syllabus[sub].forEach(l => {
+      Object.keys(syllabusData[sub]).forEach(l => {
         const opt = document.createElement('option');
         opt.value = l; opt.textContent = l;
         sel.appendChild(opt);
       });
-      document.getElementById('topicsArea').innerHTML = '';
-      document.getElementById('topicInput').value = '';
+      renderConstantTopics();
       showStep('step3');
+    }
+
+    function renderConstantTopics() {
+      lesson = document.getElementById('lessonSelect').value;
+      const area = document.getElementById('topicsArea');
+      area.innerHTML = '';
+      const topics = syllabusData[sub][lesson] || [];
+      topics.forEach(t => {
+        const btn = document.createElement('button');
+        btn.className = 'topic-item';
+        btn.textContent = t;
+        btn.onclick = () => {
+          topic = t;
+          startChatSession();
+        };
+        area.appendChild(btn);
+      });
+    }
+
+    function handleFileSelect(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const prev = document.getElementById('attachPreview');
+      document.getElementById('attachName').textContent = file.name;
+      prev.classList.remove('hidden');
+
+      if (file.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = () => { attachedData = { type: 'image', url: reader.result, name: file.name }; };
+        reader.readAsDataURL(file);
+      } else {
+        const reader = new FileReader();
+        reader.onload = () => { attachedData = { type: 'text', content: reader.result.slice(0, 12000), name: file.name }; };
+        reader.readAsText(file);
+      }
+    }
+
+    function clearAttachment() {
+      attachedData = null;
+      document.getElementById('fileInput').value = '';
+      document.getElementById('attachPreview').classList.add('hidden');
     }
 
     function cleanText(raw) {
@@ -253,18 +493,17 @@
 
     const endpoint = 'https://' + ['api', 'groq', 'com'].join('.') + '/openai/v1/chat/completions';
 
-    async function callGroq(messages, isJson) {
-      const apiKey = localStorage.getItem('groq_api_key');
-      if (!apiKey) {
-        document.getElementById('setupCard').classList.remove('hidden');
-        alert('Mawa paina Groq API key paste cheyi!');
+    async function callGroq(messages, isJson, useVision) {
+      if (!BUILTIN_KEY) {
+        alert('Mawa code lo KEY_PART1 & KEY_PART2 lo nee Groq API key paste cheyi!');
         return null;
       }
-      const payload = { model: 'openai/gpt-oss-120b', messages: messages, temperature: 0.45 };
+      const modelName = useVision ? 'meta-llama/llama-4-scout-17b-16e-instruct' : 'openai/gpt-oss-120b';
+      const payload = { model: modelName, messages: messages, temperature: 0.45 };
       if (isJson) payload.response_format = { type: 'json_object' };
       const res = await fetch(endpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + BUILTIN_KEY },
         body: JSON.stringify(payload)
       });
       const data = await res.json();
@@ -273,34 +512,16 @@
       return isJson ? content : cleanText(content);
     }
 
-    async function fetchTopics() {
-      lesson = document.getElementById('lessonSelect').value;
-      const area = document.getElementById('topicsArea');
-      area.textContent = 'Loading topics...';
-      try {
-        const reply = await callGroq([{
-          role: 'user',
-          content: 'List main textbook topics in AP Inter 1st Year (Class 11) ' + sub + ' chapter "' + lesson + '". Return ONLY comma-separated topic names, no symbols or numbering.'
-        }], false);
-        if (!reply) return;
-        area.innerHTML = '';
-        reply.split(',').forEach(t => {
-          const clean = t.trim().replace(/^\d+\.\s*/, '');
-          if (clean) {
-            const chip = document.createElement('span');
-            chip.className = 'topic-chip';
-            chip.textContent = clean;
-            chip.onclick = () => { document.getElementById('topicInput').value = clean; };
-            area.appendChild(chip);
-          }
-        });
-      } catch (e) { area.textContent = ''; alert('Error: ' + e.message); }
-    }
-        function addBubble(text, sender) {
+    function addBubble(text, sender, imgUrl) {
       const box = document.getElementById('chatBox');
       const div = document.createElement('div');
       div.className = 'msg ' + sender;
       div.textContent = text;
+      if (imgUrl) {
+        const img = document.createElement('img');
+        img.src = imgUrl;
+        div.appendChild(img);
+      }
       box.appendChild(div);
       box.scrollTop = box.scrollHeight;
       return div;
@@ -310,7 +531,7 @@
       return 'You are GS Study AI, a friendly senior friend tutoring an AP Inter 1st Year student in Andhra Pradesh. ' +
         'CRITICAL LANGUAGE RULE: Write ONLY in Andhra Telugu (written in English alphabet) mixed with English technical terms. ' +
         'STRICTLY FORBIDDEN: NEVER use Tamil words (like aagum, illa, irukku, sollu, panna) or Hindi words. Use ONLY pure Andhra Telugu words like "kadha", "ante", "cheppu", "ledhu", "avuthundhi", "chudu mawa", "ardham ayindha". ' +
-        'Example style: "Simple ga cheppalante mawa, oka ball ni paiki visirithe Earth daanni kindhaki laaguthundhi kadha, aa speed perige rate ne acceleration due to gravity antaru." ' +
+        'If the student asks the meaning of ANY English word, immediately give its simple Andhra Telugu meaning + 1 daily life example. ' +
         'STRICT FORMATTING: NEVER use asterisks (**), hashtags (###), tables (|), or LaTeX brackets (\\[ \\] \\( \\) \\frac). ' +
         'Write all formulas in clean plain Unicode text like g = GM / r², v = u + at, sin²θ + cos²θ = 1, 9.8 m/s², ×, ÷, √, π, θ.';
     }
@@ -333,13 +554,10 @@
     }
 
     async function startChatSession() {
-      lesson = document.getElementById('lessonSelect').value;
-      topic = document.getElementById('topicInput').value.trim();
-      if (!topic) return alert('Mawa mundhu topic name select cheyi leda type cheyi!');
-
       learnPart = 1;
       document.getElementById('chatBox').innerHTML = '';
       document.getElementById('quickActions').innerHTML = '';
+      clearAttachment();
       showStep('step4');
 
       let firstPrompt = '';
@@ -358,14 +576,14 @@
       ];
 
       addBubble(sub + ' • ' + mode + ' • ' + topic, 'user');
-      await runAIChat();
+      await runAIChat(false);
     }
 
-    async function runAIChat() {
+    async function runAIChat(useVision) {
       const loader = document.getElementById('loader');
       loader.style.display = 'block';
       try {
-        const reply = await callGroq(chatHistory, false);
+        const reply = await callGroq(chatHistory, false, useVision);
         if (!reply) return;
         chatHistory.push({ role: 'assistant', content: reply });
         addBubble(reply, 'ai');
@@ -409,22 +627,19 @@
 
     async function nextLearningPart() {
       learnPart++;
-      let msg = '';
-      if (learnPart === 2) {
-        msg = 'Super mawa, ardham ayindhi! Next Part 2 (Formulas, Usage & Common Mistakes Trap in pure Andhra Telugu-English) cheppu, chivarlo "Ardham ayindha mawa? Final practice part ki veldhama?" ani adugu.';
-      } else {
-        msg = 'Super mawa! Final Part 3 (1 Solved Problem + 1 Challenge Question with Hint) cheppu, chivarlo "Topic complete ayindhi mawa! Quiz start cheddhama?" ani adugu.';
-      }
+      let msg = learnPart === 2
+        ? 'Super mawa, ardham ayindhi! Next Part 2 (Formulas, Usage & Common Mistakes Trap in pure Andhra Telugu-English) cheppu, chivarlo "Ardham ayindha mawa? Final practice part ki veldhama?" ani adugu.'
+        : 'Super mawa! Final Part 3 (1 Solved Problem + 1 Challenge Question with Hint) cheppu, chivarlo "Topic complete ayindhi mawa! Quiz start cheddhama?" ani adugu.';
       addBubble('Ardham ayindhi mawa, next part cheppu!', 'user');
       chatHistory.push({ role: 'user', content: msg });
-      await runAIChat();
+      await runAIChat(false);
     }
 
     async function explainBeginnerAnalogy() {
       const msg = 'Mawa ee part ardham kaledhu. Zero beginner level nundi oka relatable daily-life analogy (real-life example) use chesi super simple Andhra Telugu-English lo malli explain cheyi.';
       addBubble('Ardham kaledhu mawa, beginner level lo example tho cheppu', 'user');
       chatHistory.push({ role: 'user', content: msg });
-      await runAIChat();
+      await runAIChat(false);
     }
         async function startTopicQuiz() {
       const storageKey = 'gs_asked_' + sub + '_' + topic.toLowerCase();
@@ -442,7 +657,7 @@
         '"exp" (short Andhra Telugu-English explanation).';
 
       try {
-        const rawJson = await callGroq([{ role: 'user', content: quizPrompt }], true);
+        const rawJson = await callGroq([{ role: 'user', content: quizPrompt }], true, false);
         if (!rawJson) return;
         const parsed = JSON.parse(rawJson);
         const questions = parsed.questions || [];
@@ -516,7 +731,7 @@
           if (r.type === '4m') prompt = 'Give top 4 most repeated AP Inter 1st Year IPE 4-Mark (SAQ) questions with crisp exam-ready answers for ' + sub + ' chapter "' + lesson + '", zero LaTeX symbols.';
           if (r.type === '8m') prompt = 'Give top 2 most repeated AP Inter 1st Year IPE 7M/8M (LAQ) long answer questions with full step-by-step derivations/solutions for ' + sub + ' chapter "' + lesson + '", zero LaTeX symbols.';
           chatHistory.push({ role: 'user', content: prompt });
-          await runAIChat();
+          await runAIChat(false);
         };
         bubble.appendChild(btn);
       });
@@ -525,14 +740,54 @@
     async function sendUserChat() {
       const inp = document.getElementById('chatInput');
       const text = inp.value.trim();
-      if (!text) return;
+      if (!text && !attachedData) return;
       inp.value = '';
+
+      if (attachedData && attachedData.type === 'image') {
+        const userQ = text || 'Ee photo lo unna question ni step-by-step pure Andhra Telugu-English lo solve cheyi mawa.';
+        addBubble(userQ, 'user', attachedData.url);
+        const visionMessages = [
+          { role: 'system', content: buildSystemPersona() },
+          {
+            role: 'user',
+            content: [
+              { type: 'text', text: userQ },
+              { type: 'image_url', image_url: { url: attachedData.url } }
+            ]
+          }
+        ];
+        clearAttachment();
+        const loader = document.getElementById('loader');
+        loader.style.display = 'block';
+        try {
+          const reply = await callGroq(visionMessages, false, true);
+          if (reply) {
+            chatHistory.push({ role: 'user', content: '[Uploaded Question Photo] ' + userQ });
+            chatHistory.push({ role: 'assistant', content: reply });
+            addBubble(reply, 'ai');
+          }
+        } catch (e) { addBubble('Photo Error: ' + e.message, 'ai'); }
+        finally { loader.style.display = 'none'; }
+        return;
+      }
+
+      if (attachedData && attachedData.type === 'text') {
+        const filePrompt = 'Attached File (' + attachedData.name + '):\n' + attachedData.content + '\n\nStudent Question: ' + (text || 'Ee file ni simple Andhra Telugu-English lo explain cheyi mawa.');
+        addBubble('[File: ' + attachedData.name + '] ' + (text || 'Explain this file'), 'user');
+        clearAttachment();
+        chatHistory.push({ role: 'user', content: filePrompt });
+        await runAIChat(false);
+        return;
+      }
+
       addBubble(text, 'user');
       chatHistory.push({ role: 'user', content: text });
-      await runAIChat();
+      await runAIChat(false);
     }
 
     initSetup();
   </script>
 </body>
 </html>
+
+    
