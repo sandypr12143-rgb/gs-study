@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GS Study AI</title>
+  <link rel="manifest" href="manifest.json" />
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js');
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+    body {
+      background: #090b10; color: #f1f5f9; margin: 0; padding: 14px;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .container { width: 100%; max-width: 600px; }
+    .header {
+      display: flex; justify-content: space-between; align-items: center;
+      background: #121620; border: 1px solid #1e293b; border-radius: 14px;
+      padding: 10px 14px; margin-bottom: 12px; gap: 8px; flex-wrap: wrap;
+    }
+    .header h1 { font-size: 1.15rem; margin: 0; color: #fff; }
+    .header h1 span { color: #ff2a2a; }
+    .coin-badge {
+      background: #1e1b10; border: 1px solid #fbbf24; color: #fbbf24;
+      padding: 5px 10px; border-radius: 20px; font-size: 0.78rem; font-weight: bold;
+    }
+    .card {
+      background: #121620; border: 1px solid #1e293b; border-radius: 16px;
+      padding: 16px; margin-bottom: 12px;
+    }
+    .step-title { font-size: 1rem; font-weight: bold; color: #38bdf8; margin-bottom: 12px; }
+    input, select {
+      width: 100%; background: #090b10; border: 1px solid #334155; color: #fff;
+      border-radius: 10px; padding: 12px; font-size: 0.95rem; outline: none; margin-bottom: 10px;
+    }
+    .big-btn {
+      width: 100%; background: #1a2234; color: #fff; border: 1px solid #334155;
+      border-radius: 12px; padding: 15px; font-size: 1rem; font-weight: bold;
+      cursor: pointer; margin-bottom: 10px; text-align: left; display: flex; justify-content: space-between;
+    }
+    .big-btn:active { border-color: #ff2a2a; background: #22151b; }
+    .primary-btn {
+      width: 100%; background: #ff2a2a; color: #fff; border: none; border-radius: 12px;
+      padding: 14px; font-size: 1rem; font-weight: bold; cursor: pointer;
+    }
+    .back-btn {
+      background: #1e293b; color: #cbd5e1; border: none; border-radius: 8px;
+      padding: 6px 12px; font-size: 0.82rem; cursor: pointer; margin-bottom: 10px;
+    }
+    .topic-chip {
+      display: inline-block; background: #1a2234; border: 1px solid #38bdf8; color: #38bdf8;
+      padding: 7px 12px; border-radius: 20px; font-size: 0.82rem; margin: 4px; cursor: pointer;
+    }
+    .hidden { display: none; }
+    .chat-box {
+      background: #0e121a; border: 1px solid #1e293b; border-radius: 16px;
+      padding: 12px; max-height: 55vh; overflow-y: auto; margin-bottom: 10px;
+    }
+    .msg {
+      padding: 12px 14px; border-radius: 14px; margin-bottom: 10px;
+      line-height: 1.65; white-space: pre-wrap; font-size: 0.93rem;
+    }
+    .msg.ai { background: #151b28; border: 1px solid #263248; color: #f1f5f9; }
+    .msg.user { background: #ff2a2a; color: #fff; margin-left: 18%; text-align: right; }
+    .chat-controls { display: flex; gap: 8px; }
+    .chat-controls input { margin-bottom: 0; flex: 1; }
+    .send-btn {
+      background: #ff2a2a; color: #fff; border: none; border-radius: 10px;
+      padding: 0 18px; font-weight: bold; cursor: pointer;
+    }
+    .quick-actions { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+    .chip-action {
+      background: #1e293b; color: #38bdf8; border: 1px solid #38bdf8;
+      border-radius: 20px; padding: 7px 11px; font-size: 0.78rem; cursor: pointer; font-weight: bold;
+    }
+    .chip-action.green { color: #10b981; border-color: #10b981; }
+    .chip-action.gold { color: #fbbf24; border-color: #fbbf24; }
+    .chip-action.red { color: #f87171; border-color: #f87171; }
+    .quiz-opt {
+      width: 100%; background: #1a2234; color: #fff; border: 1px solid #334155;
+      border-radius: 10px; padding: 11px; margin-top: 8px; text-align: left;
+      font-size: 0.9rem; cursor: pointer;
+    }
+    .quiz-opt:disabled { opacity: 0.9; cursor: not-allowed; }
+    .loader { text-align: center; color: #38bdf8; display: none; margin: 10px 0; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>GS <span>STUDY AI</span></h1>
+      <div class="coin-badge" id="coinBadge">Coins: 0 | Rookie</div>
+    </div>
+
+    <div class="card" id="setupCard">
+      <div class="step-title">Setup (One-Time)</div>
+      <input type="text" id="studentName" placeholder="Enter your Name" />
+      <input type="password" id="apiKey" placeholder="Paste Groq API Key (gsk_...)" />
+      <button class="primary-btn" onclick="saveSetup()">Save & Start Learning</button>
+    </div>
+
+    <div class="card" id="step1">
+      <div class="step-title">Step 1: Select Subject</div>
+      <button class="big-btn" onclick="goStep2('Maths')"><span>Mathematics (14 Chapters)</span><span>&rarr;</span></button>
+      <button class="big-btn" onclick="goStep2('Physics')"><span>Physics (14 Chapters)</span><span>&rarr;</span></button>
+      <button class="big-btn" onclick="goStep2('Chemistry')"><span>Chemistry (13 Chapters)</span><span>&rarr;</span></button>
+    </div>
+
+    <div class="card hidden" id="step2">
+      <button class="back-btn" onclick="showStep('step1')">&larr; Change Subject</button>
+      <div class="step-title" id="step2Title">Step 2: Select Mode</div>
+      <button class="big-btn" onclick="goStep3('Notes')"><span>Notes Mode (IPE Exam Revision)</span><span>&rarr;</span></button>
+      <button class="big-btn" onclick="goStep3('Learning')"><span>Learning Mode (Part-by-Part Telugu)</span><span>&rarr;</span></button>
+      <button class="big-btn" onclick="goStep3('Notes + Learning')"><span>Notes + Learning (Smart Combo)</span><span>&rarr;</span></button>
+    </div>
+
+    <div class="card hidden" id="step3">
+      <button class="back-btn" onclick="showStep('step2')">&larr; Change Mode</button>
+      <div class="step-title" id="step3Title">Step 3: Select Lesson & Topic</div>
+      <select id="lessonSelect"></select>
+      <button class="big-btn" style="justify-content:center; border-color:#38bdf8; color:#38bdf8;" onclick="fetchTopics()">Show All Topics in Lesson</button>
+      <div id="topicsArea" style="margin-bottom:10px;"></div>
+      <input type="text" id="topicInput" placeholder="Tap a topic above or type topic name..." />
+      <button class="primary-btn" onclick="startChatSession()">Start AI Study Chat</button>
+    </div>
+
+    <div class="hidden" id="step4">
+      <button class="back-btn" onclick="showStep('step3')">&larr; Change Topic</button>
+      <div class="chat-box" id="chatBox"></div>
+      <div class="loader" id="loader">GS AI is typing...</div>
+      <div class="quick-actions" id="quickActions"></div>
+      <div class="chat-controls">
+        <input type="text" id="chatInput" placeholder="Ask any doubt..." />
+        <button class="send-btn" onclick="sendUserChat()">Send</button>
+      </div>
+    </div>
+  </div>
+    <script>
+    const syllabus = {
+      Maths: [
+        "1. Sets", "2. Relations and Functions", "3. Trigonometric Functions",
+        "4. Complex Numbers and Quadratic Equations", "5. Linear Inequalities",
+        "6. Permutations and Combinations", "7. Binomial Theorem",
+        "8. Sequences and Series", "9. Straight Lines", "10. Conic Sections",
+        "11. Introduction to Three Dimensional Geometry", "12. Limits and Derivatives",
+        "13. Statistics", "14. Probability"
+      ],
+      Physics: [
+        "1. Physical World", "2. Units and Measurements", "3. Motion in a Straight Line",
+        "4. Motion in a Plane", "5. Laws of Motion", "6. Work, Energy and Power",
+        "7. Systems of Particles and Rotational Motion", "8. Oscillations", "9. Gravitation",
+        "10. Mechanical Properties of Solids", "11. Mechanical Properties of Fluids",
+        "12. Thermal Properties of Matter", "13. Thermodynamics", "14. Kinetic Theory"
+      ],
+      Chemistry: [
+        "1. Atomic Structure", "2. Classification of Elements and Periodicity in Properties",
+        "3. Chemical Bonding and Molecular Structure", "4. States of Matter: Gases and Liquids",
+        "5. Stoichiometry", "6. Thermodynamics", "7. Chemical Equilibrium and Acids-Bases",
+        "8. Hydrogen and its Compounds", "9. The s-Block Elements",
+        "10. p-Block Elements - Group 13", "11. p-Block Elements - Group 14",
+        "12. Environmental Chemistry", "13. Organic Chemistry - Basic Principles and Techniques"
+      ]
+    };
+
+    let sub = 'Maths', mode = 'Notes', lesson = '', topic = '';
+    let chatHistory = [];
+    let learnPart = 1;
+    let coins = parseInt(localStorage.getItem('gs_coins') || '0', 10);
+    let studentName = localStorage.getItem('gs_student_name') || '';
+
+    function getRank(c) {
+      if (c >= 500) return 'GS Grandmaster';
+      if (c >= 250) return 'EAPCET Pro';
+      if (c >= 100) return 'IPE Warrior';
+      return 'Rookie';
+    }
+
+    function updateCoinUI() {
+      document.getElementById('coinBadge').textContent = 'Coins: ' + coins + ' | ' + getRank(coins);
+    }
+
+    function addCoins(amount) {
+      coins += amount;
+      localStorage.setItem('gs_coins', coins);
+      updateCoinUI();
+    }
+
+    function initSetup() {
+      const k = localStorage.getItem('groq_api_key') || '';
+      document.getElementById('apiKey').value = k;
+      document.getElementById('studentName').value = studentName;
+      if (k && studentName) {
+        document.getElementById('setupCard').classList.add('hidden');
+      }
+      updateCoinUI();
+    }
+
+    function saveSetup() {
+      const k = document.getElementById('apiKey').value.trim();
+      const n = document.getElementById('studentName').value.trim();
+      if (!k || !n) return alert('Mawa Name mariyu Groq API Key rendu enter cheyi!');
+      localStorage.setItem('groq_api_key', k);
+      localStorage.setItem('gs_student_name', n);
+      studentName = n;
+      document.getElementById('setupCard').classList.add('hidden');
+    }
+
+    function showStep(id) {
+      ['step1', 'step2', 'step3', 'step4'].forEach(s => document.getElementById(s).classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function goStep2(selectedSub) {
+      sub = selectedSub;
+      document.getElementById('step2Title').textContent = sub + ' -> Step 2: Select Mode';
+      showStep('step2');
+    }
+
+    function goStep3(selectedMode) {
+      mode = selectedMode;
+      document.getElementById('step3Title').textContent = sub + ' (' + mode + ') -> Select Lesson';
+      const sel = document.getElementById('lessonSelect');
+      sel.innerHTML = '';
+      syllabus[sub].forEach(l => {
+        const opt = document.createElement('option');
+        opt.value = l; opt.textContent = l;
+        sel.appendChild(opt);
+      });
+      document.getElementById('topicsArea').innerHTML = '';
+      document.getElementById('topicInput').value = '';
+      showStep('step3');
+    }
+
+    function cleanText(raw) {
+      return raw
+        .replace(/\*\*/g, '')
+        .replace(/###+/g, '')
+        .replace(/\\\[|\\\]|\\\(|\\\)/g, '')
+        .replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, '($1 / $2)')
+        .replace(/\\text\{([^}]+)\}/g, '$1')
+        .replace(/\\times/g, '×')
+        .replace(/\\approx/g, '≈')
+        .replace(/\\Rightarrow/g, '=>')
+        .replace(/\\cdot/g, '·')
+        .replace(/\|/g, ' ')
+        .replace(/---+/g, '────────────────────')
+        .trim();
+    }
+
+    const endpoint = 'https://' + ['api', 'groq', 'com'].join('.') + '/openai/v1/chat/completions';
+
+    async function callGroq(messages, isJson) {
+      const apiKey = localStorage.getItem('groq_api_key');
+      if (!apiKey) {
+        document.getElementById('setupCard').classList.remove('hidden');
+        alert('Mawa paina Groq API key paste cheyi!');
+        return null;
+      }
+      const payload = { model: 'openai/gpt-oss-120b', messages: messages, temperature: 0.45 };
+      if (isJson) payload.response_format = { type: 'json_object' };
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (data.error) throw new Error(data.error.message);
+      const content = data.choices[0].message.content;
+      return isJson ? content : cleanText(content);
+    }
+
+    async function fetchTopics() {
+      lesson = document.getElementById('lessonSelect').value;
+      const area = document.getElementById('topicsArea');
+      area.textContent = 'Loading topics...';
+      try {
+        const reply = await callGroq([{
+          role: 'user',
+          content: 'List main textbook topics in AP Inter 1st Year (Class 11) ' + sub + ' chapter "' + lesson + '". Return ONLY comma-separated topic names, no symbols or numbering.'
+        }], false);
+        if (!reply) return;
+        area.innerHTML = '';
+        reply.split(',').forEach(t => {
+          const clean = t.trim().replace(/^\d+\.\s*/, '');
+          if (clean) {
+            const chip = document.createElement('span');
+            chip.className = 'topic-chip';
+            chip.textContent = clean;
+            chip.onclick = () => { document.getElementById('topicInput').value = clean; };
+            area.appendChild(chip);
+          }
+        });
+      } catch (e) { area.textContent = ''; alert('Error: ' + e.message); }
+    }
+        function addBubble(text, sender) {
+      const box = document.getElementById('chatBox');
+      const div = document.createElement('div');
+      div.className = 'msg ' + sender;
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+      return div;
+    }
+
+    function buildSystemPersona() {
+      return 'You are GS Study AI, a friendly senior friend tutoring an AP Inter 1st Year student in Andhra Pradesh. ' +
+        'CRITICAL LANGUAGE RULE: Write ONLY in Andhra Telugu (written in English alphabet) mixed with English technical terms. ' +
+        'STRICTLY FORBIDDEN: NEVER use Tamil words (like aagum, illa, irukku, sollu, panna) or Hindi words. Use ONLY pure Andhra Telugu words like "kadha", "ante", "cheppu", "ledhu", "avuthundhi", "chudu mawa", "ardham ayindha". ' +
+        'Example style: "Simple ga cheppalante mawa, oka ball ni paiki visirithe Earth daanni kindhaki laaguthundhi kadha, aa speed perige rate ne acceleration due to gravity antaru." ' +
+        'STRICT FORMATTING: NEVER use asterisks (**), hashtags (###), tables (|), or LaTeX brackets (\\[ \\] \\( \\) \\frac). ' +
+        'Write all formulas in clean plain Unicode text like g = GM / r², v = u + at, sin²θ + cos²θ = 1, 9.8 m/s², ×, ÷, √, π, θ.';
+    }
+
+    function getNotesStructure() {
+      if (sub === 'Maths') {
+        return 'Topic: ' + topic + '\n' +
+          '1. Concept Overview (2 lines):\n' +
+          '2. Formula & Identity Sheet (with standard values):\n' +
+          '3. Working Rules (Step-by-step solving method):\n' +
+          '4. AP Inter Exam Corner (Important 2M, 4M, 7M models):\n' +
+          '5. Solved Problems (1 Standard 4M + 1 Tough 7M problem):';
+      }
+      return 'Topic Name: ' + topic + '\n' +
+        '1. Core Concept & Definition:\n' +
+        '2. Key Laws / Principles:\n' +
+        '3. Formula Box & Constants (with SI units & values):\n' +
+        '4. AP Inter Exam Corner (Repeated 2M, 4M, 8M questions):\n' +
+        '5. Solved Numericals (1 Basic + 1 Tricky IPE/EAPCET problem):';
+    }
+
+    async function startChatSession() {
+      lesson = document.getElementById('lessonSelect').value;
+      topic = document.getElementById('topicInput').value.trim();
+      if (!topic) return alert('Mawa mundhu topic name select cheyi leda type cheyi!');
+
+      learnPart = 1;
+      document.getElementById('chatBox').innerHTML = '';
+      document.getElementById('quickActions').innerHTML = '';
+      showStep('step4');
+
+      let firstPrompt = '';
+      if (mode === 'Notes') {
+        firstPrompt = 'Give crisp AP Inter 1st Year ' + sub + ' Notes for "' + lesson + '" - Topic "' + topic + '" strictly in this structure:\n\n' + getNotesStructure();
+      } else if (mode === 'Learning') {
+        firstPrompt = 'Teach AP Inter 1st Year ' + sub + ' "' + lesson + '" - Topic "' + topic + '" PART 1 ONLY (Big Picture + Core Concept Intuition in pure Andhra Telugu-English). Keep it concise and end by asking: "Ardham ayindha mawa? Next part ki veldhama?"';
+      } else {
+        firstPrompt = 'Give AP Inter 1st Year ' + sub + ' Notes for "' + lesson + '" - Topic "' + topic + '" first:\n\n' + getNotesStructure() +
+          '\n\nThen explain PART 1 of the concept in pure Andhra Telugu-English and ask: "Ardham ayindha mawa? Next part ki veldhama?"';
+      }
+
+      chatHistory = [
+        { role: 'system', content: buildSystemPersona() },
+        { role: 'user', content: firstPrompt }
+      ];
+
+      addBubble(sub + ' • ' + mode + ' • ' + topic, 'user');
+      await runAIChat();
+    }
+
+    async function runAIChat() {
+      const loader = document.getElementById('loader');
+      loader.style.display = 'block';
+      try {
+        const reply = await callGroq(chatHistory, false);
+        if (!reply) return;
+        chatHistory.push({ role: 'assistant', content: reply });
+        addBubble(reply, 'ai');
+        renderActionButtons();
+      } catch (e) { addBubble('Error: ' + e.message, 'ai'); }
+      finally { loader.style.display = 'none'; }
+    }
+
+    function renderActionButtons() {
+      const qa = document.getElementById('quickActions');
+      qa.innerHTML = '';
+
+      if (mode === 'Learning' || mode === 'Notes + Learning') {
+        if (learnPart < 3) {
+          const nextBtn = document.createElement('button');
+          nextBtn.className = 'chip-action green';
+          nextBtn.textContent = 'Ardham Ayindhi Mawa (Next Part ->)';
+          nextBtn.onclick = () => nextLearningPart();
+          qa.appendChild(nextBtn);
+        }
+
+        const doubtBtn = document.createElement('button');
+        doubtBtn.className = 'chip-action red';
+        doubtBtn.textContent = 'Ardham Kaledhu Mawa';
+        doubtBtn.onclick = () => explainBeginnerAnalogy();
+        qa.appendChild(doubtBtn);
+      }
+
+      const quizBtn = document.createElement('button');
+      quizBtn.className = 'chip-action gold';
+      quizBtn.textContent = 'Start Quiz (+10 Coins/Q)';
+      quizBtn.onclick = () => startTopicQuiz();
+      qa.appendChild(quizBtn);
+
+      const storeBtn = document.createElement('button');
+      storeBtn.className = 'chip-action';
+      storeBtn.textContent = 'Spend Coins (30/50/60)';
+      storeBtn.onclick = () => showRewardsMenu();
+      qa.appendChild(storeBtn);
+    }
+
+    async function nextLearningPart() {
+      learnPart++;
+      let msg = '';
+      if (learnPart === 2) {
+        msg = 'Super mawa, ardham ayindhi! Next Part 2 (Formulas, Usage & Common Mistakes Trap in pure Andhra Telugu-English) cheppu, chivarlo "Ardham ayindha mawa? Final practice part ki veldhama?" ani adugu.';
+      } else {
+        msg = 'Super mawa! Final Part 3 (1 Solved Problem + 1 Challenge Question with Hint) cheppu, chivarlo "Topic complete ayindhi mawa! Quiz start cheddhama?" ani adugu.';
+      }
+      addBubble('Ardham ayindhi mawa, next part cheppu!', 'user');
+      chatHistory.push({ role: 'user', content: msg });
+      await runAIChat();
+    }
+
+    async function explainBeginnerAnalogy() {
+      const msg = 'Mawa ee part ardham kaledhu. Zero beginner level nundi oka relatable daily-life analogy (real-life example) use chesi super simple Andhra Telugu-English lo malli explain cheyi.';
+      addBubble('Ardham kaledhu mawa, beginner level lo example tho cheppu', 'user');
+      chatHistory.push({ role: 'user', content: msg });
+      await runAIChat();
+    }
+        async function startTopicQuiz() {
+      const storageKey = 'gs_asked_' + sub + '_' + topic.toLowerCase();
+      const askedList = JSON.parse(localStorage.getItem(storageKey) || '[]');
+      const loader = document.getElementById('loader');
+      loader.style.display = 'block';
+      addBubble('Start 5-Question Quiz on ' + topic, 'user');
+
+      const quizPrompt = 'Create a 5-question multiple choice quiz for AP Inter 1st Year ' + sub + ' (' + lesson + ' - ' + topic + '). ' +
+        'NEVER repeat any of these previously asked questions: ' + JSON.stringify(askedList.slice(-15)) + '. ' +
+        'Return ONLY valid JSON with key "questions" containing an array of 5 objects, each with: ' +
+        '"q" (question text in clean plain text, no LaTeX), ' +
+        '"options" (array of 4 option strings), ' +
+        '"ans" (integer 0 to 3 for correct option index), ' +
+        '"exp" (short Andhra Telugu-English explanation).';
+
+      try {
+        const rawJson = await callGroq([{ role: 'user', content: quizPrompt }], true);
+        if (!rawJson) return;
+        const parsed = JSON.parse(rawJson);
+        const questions = parsed.questions || [];
+        if (!questions.length) throw new Error('Quiz generation failed');
+
+        questions.forEach(item => askedList.push(item.q));
+        localStorage.setItem(storageKey, JSON.stringify(askedList));
+
+        let qIdx = 0, correctCount = 0;
+
+        function renderQuestion() {
+          if (qIdx >= questions.length) {
+            const earned = correctCount * 10 + (correctCount === 5 ? 20 : 0);
+            addCoins(earned);
+            const bonusText = correctCount === 5 ? ' (+20 Perfect Bonus!)' : '';
+            addBubble('Quiz Complete Mawa!\nScore: ' + correctCount + '/5\nEarned: +' + earned + ' Coins' + bonusText + '\nTotal Balance: ' + coins + ' Coins (' + getRank(coins) + ')', 'ai');
+            return;
+          }
+
+          const item = questions[qIdx];
+          const bubble = addBubble('Q' + (qIdx + 1) + '/5: ' + cleanText(item.q), 'ai');
+
+          item.options.forEach((optText, optIndex) => {
+            const btn = document.createElement('button');
+            btn.className = 'quiz-opt';
+            btn.textContent = ['A) ', 'B) ', 'C) ', 'D) '][optIndex] + cleanText(optText);
+            btn.onclick = () => {
+              bubble.querySelectorAll('button').forEach(b => b.disabled = true);
+              if (optIndex === item.ans) {
+                btn.style.borderColor = '#10b981';
+                btn.style.background = '#064e3b';
+                correctCount++;
+                addBubble('Right Answer Mawa! (+10 Coins)\n' + cleanText(item.exp), 'ai');
+              } else {
+                btn.style.borderColor = '#ef4444';
+                btn.style.background = '#7f1d1d';
+                addBubble('Wrong Mawa! Correct: ' + ['A', 'B', 'C', 'D'][item.ans] + '\n' + cleanText(item.exp), 'ai');
+              }
+              qIdx++;
+              setTimeout(renderQuestion, 900);
+            };
+            bubble.appendChild(btn);
+          });
+          document.getElementById('chatBox').scrollTop = document.getElementById('chatBox').scrollHeight;
+        }
+
+        renderQuestion();
+      } catch (e) { addBubble('Quiz Error: ' + e.message, 'ai'); }
+      finally { loader.style.display = 'none'; }
+    }
+
+    function showRewardsMenu() {
+      const bubble = addBubble('Coin Rewards Store (Your Balance: ' + coins + ' Coins)\nSelect a reward to unlock:', 'ai');
+      const rewards = [
+        { cost: 30, label: '30 Coins: 10-Sec EAPCET Shortcut Trick (' + topic + ')', type: 'shortcut' },
+        { cost: 50, label: '50 Coins: AP Inter Sure-Shot 4M Questions (' + lesson + ')', type: '4m' },
+        { cost: 60, label: '60 Coins: AP Inter Sure-Shot 7M/8M Long Answers (' + lesson + ')', type: '8m' }
+      ];
+
+      rewards.forEach(r => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt';
+        btn.style.borderColor = '#fbbf24';
+        btn.textContent = r.label;
+        btn.onclick = async () => {
+          if (coins < r.cost) return alert('Mawa nee daggara ' + coins + ' coins matrame unnayi! Quiz aadi inka coins earn cheyi.');
+          addCoins(-r.cost);
+          addBubble('Unlocked: ' + r.label + ' (-' + r.cost + ' Coins)', 'user');
+          let prompt = '';
+          if (r.type === 'shortcut') prompt = 'Give a secret 10-second EAPCET/JEE shortcut trick with 1 solved example for AP Inter 1st Year ' + sub + ' topic "' + topic + '" in pure Andhra Telugu-English, zero LaTeX symbols.';
+          if (r.type === '4m') prompt = 'Give top 4 most repeated AP Inter 1st Year IPE 4-Mark (SAQ) questions with crisp exam-ready answers for ' + sub + ' chapter "' + lesson + '", zero LaTeX symbols.';
+          if (r.type === '8m') prompt = 'Give top 2 most repeated AP Inter 1st Year IPE 7M/8M (LAQ) long answer questions with full step-by-step derivations/solutions for ' + sub + ' chapter "' + lesson + '", zero LaTeX symbols.';
+          chatHistory.push({ role: 'user', content: prompt });
+          await runAIChat();
+        };
+        bubble.appendChild(btn);
+      });
+    }
+
+    async function sendUserChat() {
+      const inp = document.getElementById('chatInput');
+      const text = inp.value.trim();
+      if (!text) return;
+      inp.value = '';
+      addBubble(text, 'user');
+      chatHistory.push({ role: 'user', content: text });
+      await runAIChat();
+    }
+
+    initSetup();
+  </script>
+</body>
+</html>
